@@ -1,0 +1,1 @@
+Reference: https://yourbasic.org/golang/bitwise-operator-cheat-sheet
