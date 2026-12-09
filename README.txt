@@ -42,22 +42,22 @@ uint64 -> 0 ~ 18,446,744,073,709,551,615 (64-bit)
 uintptr -> Large enough to hold all the pointer address bits (32/64-bit)
 
 Alias Integer 🟧
-byte -> 0 ~ 255 (alias uint8)
-rune -> -2,147,483,648 ~ 2,147,483,647 (alias int32)
+byte -> 0 ~ 255 (alias uint8) -> Data biner mentah atau karakter ASCII -> 'A', 65
+rune -> -2,147,483,648 ~ 2,147,483,647 (alias int32) -> Satu titik kode karakter Unicode -> '🚀', '中', 128640
 
 Floating-Point 🟧
-float32 -> ±1,18 × 10⁻³⁸ ~ ±3,4 × 10³⁸ (precision ~6–7 digit)
-float64 -> ±2,23 × 10⁻³⁰⁸ ~ ±1,8 × 10³⁰⁸ (precision ~15–17 digit)
+float32 -> ±1,18 × 10⁻³⁸ ~ ±3,4 × 10³⁸ (precision ~6–7 digit) -> 3.14, -0.5
+float64 -> ±2,23 × 10⁻³⁰⁸ ~ ±1,8 × 10³⁰⁸ (precision ~15–17 digit) -> 3.14159265359
 
 Complex 🟧
-complex64 -> Real and imaginary parts, each within the float32 range
-complex128 -> Real and imaginary parts, each within the float64 range
+complex64 -> Real and imaginary parts, each within the float32 range -> 1 + 2i
+complex128 -> Real and imaginary parts, each within the float64 range -> 3.5 - 4.2i
 
 Boolean 🟧
-bool -> true or false (1 byte)
+bool -> true or false (1 byte) -> true, falsae
 
 String 🟧
-string -> Dynamic length (limited by system memory capacity)
+string -> Dynamic length (limited by system memory capacity) -> Kumpulan byte UTF-8 (immutable) -> "Hello, world!"
 
 🟥 Data Types (Aggregate Types)
 ---
@@ -66,16 +66,16 @@ Struct -> Jumlah field fleksibel sesuai definisi tipe
 
 🟥 Data Types (Reference Types)
 ---
-Slice ->
-Map ->
-Pointer ->
-Channel ->
-Function ->
+Slice -> Panjang & kapasitas dinamis (berkembang sesuai kebutuhan) -> Potongan (view) dari array di belakangnya
+Map -> Pasangan key-value dinamis (dibatasi memori) -> Koleksi data berbasis kunci unik tidak berurutan -> []string{"Red", "Blue"} 
+Pointer -> Alamat memori valid (32-bit atau 64-bit) atau nil -> Penunjuk langsung ke lokasi memori variabel lain -> &number (0xc0000a6010)
+Channel -> Kapasitas buffer 0 (unbuffered) hingga N (buffered) -> Jalur komunikasi data antar-Goroutine -> make(chan int, 5) 
+Function -> Tanda tangan (signature) parameter & return spesifik -> Fungsi yang diperlakukan sebagai nilai variabel -> func(a int) int { return a * 2 }
 
 🟥 Data Types (Interface Types)
 ---
-Interface -> Semua tipe yang mengimplementasikan kontrak method-nya
-Any -> Semua tipe data di Go tanpa terkecuali (alias interface{})
+Interface -> Semua tipe yang mengimplementasikan kontrak method-nya -> var r io.Reader = os.Stdin
+Any -> Semua tipe data di Go tanpa terkecuali (alias interface{}) -> var bebas any = 42
 
 🟥 Zero Values
 ---
@@ -90,12 +90,12 @@ Reference: https://yourbasic.org/golang/fmt-printf-reference-cheat-sheet
 ---
 Integer (indent, base, sign) 🟧
 Value: 15
-%b  -> Base 2 (Binary) -> 
-%o  -> Base 8 (Octal) -> 
+%b  -> Base 2 (Binary) -> 1111
+%o  -> Base 8 (Octal) -> 17
 %d  -> Base 10 (Decimal) -> 
-%#x -> Base 16 (Hexadecimal), with leading 0x -> 
-%x  -> Base 16 (Hexadecimal), lower_case -> 
-%X  -> Base 16 (Hexadecimal), upper_case -> 
+%x  -> Base 16 (Hexadecimal), lower_case -> f
+%X  -> Base 16 (Hexadecimal), upper_case -> F 
+%#x -> Base 16 (Hexadecimal), with leading 0x -> 0xf 
 
 Default formats and type 🟧
 Value: User{Name: "LIFZ", Age: 26}
