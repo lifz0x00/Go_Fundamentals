@@ -4,8 +4,23 @@ Contents
 🟥 Variable Declaration
 🟥 Constant Declaration
 🟥 Data Types (Basic Types)
+Integer (Signed) 🟨
+Integer (Unsigned) 🟨
+Alias Integer 🟨
+Floating-Point 🟨
+Complex 🟨
+Boolean 🟨
+String 🟨
 🟥 Type Conversion
+Explicit 🟨
+Implicit 🟨
 🟥 Operators
+Arithmetic 🟨
+Comparison 🟨
+Logical 🟨
+Assignment 🟨
+Bitwise 🟨
+Pointer & Channel 🟨
 🟥 Operators Precedence
 🟥 Data Types (Aggregate Types)
 🟥 Data Types (Reference Types)
@@ -13,6 +28,14 @@ Contents
 🟥 Data Types (Zero Values)
 🟥 List Print Formatting
 🟥 fmt.Printf Formatting
+Integer (indent, base, sign) 🟨
+Default formats and type 🟨
+Character (quoted, Unicode) 🟨
+Boolean (true/false) 🟨
+Pointer (hex) 🟨
+Float (indent, precision, scientific notation) 🟨
+String or byte slice (quote, indent, hex) 🟨
+Special values 🟨
 ---
 
 🟩 Compilation
@@ -77,7 +100,7 @@ const (
 
 🟥 Type Conversion
 ---
-Explicit 🟧
+Explicit 🟨
 var numInt int = 42
 var numFloat float64 = float64(numInt) // int to float64 (42.0)
 
@@ -98,20 +121,19 @@ string <-> strconv <-> int / float64 / bool
 string <-> []byte / rune
 any / interface{}
 
-Implicit 🟧
+Implicit 🟨
 No, implicit (automatic) data type conversion is not supported in Go due to its strict type system; therefore, any conversion between data types must be written explicitly.
-
 
 🟥 Data Types (Basic Types)
 ---
-Integer (Signed) 🟧
+Integer (Signed) 🟨
 int   -> Follows computer architecture 32-bit(int32) / 64-bit(int64) 
 int8  -> 1 byte (8-bit)  -> -128 ~ 127 
 int16 -> 2 byte (16-bit) -> -32,768 ~ 32,767 
 int32 -> 4 byte (32-bit) -> -2,147,483,648 ~ 2,147,483,647 
 int64 -> 8 byte (64-bit) -> -9,223,372,036,854,775,808 ~ 9,223,372,036,854,775,807
 
-Integer (Unsigned) 🟧
+Integer (Unsigned) 🟨
 uint    -> Follows computer architecture 32-bit(int32) / 64-bit(int64) 
 uint8   -> 1 byte (8-bit)         -> 0 ~ 255 
 uint16  -> 2 byte (16-bit)        -> 0 ~ 65,535 
@@ -119,22 +141,22 @@ uint32  -> 4 byte (32-bit)        -> 0 ~ 4,294,967,295
 uint64  -> 8 byte (64-bit)        -> 0 ~ 18,446,744,073,709,551,615 
 uintptr -> 4 / 8 byte (32/64-bit) -> Follows the OS pointer size (0 up to the OS memory address)
 
-Alias Integer 🟧
+Alias Integer 🟨
 byte ->  1 byte (8-bit) alias uint8  -> 0 ~ 255
 rune ->  4 byte (32-bit) alias int32 -> -2,147,483,648 ~ 2,147,483,647
 
-Floating-Point 🟧
+Floating-Point 🟨
 float32 -> 4 byte (32-bit) -> ±1,18 × 10⁻³⁸ ~ ±3,4 × 10³⁸ (precision ~6–7 digit)
 float64 -> 8 byte (64-bit) -> ±2,23 × 10⁻³⁰⁸ ~ ±1,8 × 10³⁰⁸ (precision ~15–17 digit)
 
-Complex 🟧
+Complex 🟨
 complex64  -> 8 byte (64-bit)   -> Real and imaginary parts, each within the float32 range
 complex128 -> 16 byte (128-bit) -> Real and imaginary parts, each within the float64 range
 
-Boolean 🟧
+Boolean 🟨
 bool -> true or false (1byte (8-bit)) -> true, false
 
-String 🟧
+String 🟨
 string -> 16 byte (header) + text content -> A collection of UTF-8 bytes; the maximum length is limited by memory (RAM) capacity and the system's `int` size.
 
 🟥 Data Types (Aggregate Types)
@@ -188,7 +210,7 @@ fmt.Printf():
 🟥 fmt.Printf Formatting
 Reference: https://yourbasic.org/golang/fmt-printf-reference-cheat-sheet
 ---
-Integer (indent, base, sign) 🟧
+Integer (indent, base, sign) 🟨
 Value: 15
 %b  -> Base 2 (Binary) -> 1111
 %o  -> Base 8 (Octal) -> 17
@@ -197,27 +219,27 @@ Value: 15
 %X  -> Base 16 (Hexadecimal), upper_case -> F 
 %#x -> Base 16 (Hexadecimal), with leading 0x -> 0xf 
 
-Default formats and type 🟧
+Default formats and type 🟨
 Value: User{Name: "LIFZ", Age: 26}
 %v  -> Default format -> {LIFZ 26}
 %+v -> Detail Field Struct -> {Name:LIFZ Age:26}
 %#v -> Go-syntax representation -> main.User{Name:"LIFZ", Age:26}
 %T  -> The type of the value -> main.User
 
-Character (quoted, Unicode) 🟧
+Character (quoted, Unicode) 🟨
 Value 1: 65 (Unicode letter A)
 %c  -> Character -> A
 %q  -> Quoted character -> 'A'
 %U  -> Unicode -> U+0041
 %#U -> Unicode with character -> U+0041 'A'
 
-Boolean (true/false) 🟧
+Boolean (true/false) 🟨
 %t -> bool -> true/false
 
-Pointer (hex) 🟧
+Pointer (hex) 🟨
 %p -> pointer -> 0xc0000140a0
 
-Float (indent, precision, scientific notation) 🟧
+Float (indent, precision, scientific notation) 🟨
 Value: 123.456
 %e    -> Scientific notation -> 1.234560e+02
 %f    -> Decimal point, no exponent -> 123.456000
@@ -225,7 +247,7 @@ Value: 123.456
 %8.2f -> Width 8, precision 2 -> ␣␣123.46
 %g    -> Exponent as needed, necessary digits only -> 123.456
 
-String or byte slice (quote, indent, hex) 🟧
+String or byte slice (quote, indent, hex) 🟨
 Value: "café"
 %s   -> Plain string -> café
 %6s  -> Width 6, right justify -> ␣␣café
@@ -234,7 +256,7 @@ Value: "café"
 %x   -> Hex dump of byte values -> 636166c3a9
 % x  -> Hex dump with spaces -> 63 61 66 c3 a9
 
-Special values 🟧
+Special values 🟨
 \a -> U+0007 alert or bell
 \b -> U+0008 backspace
 \\ -> U+005c backslash
@@ -246,7 +268,7 @@ Special values 🟧
 
 🟥 Operators
 ---
-Arithmetic 🟧
+Arithmetic 🟨
 + // Addition or string concatenation // 5 + 2 = 7
 - // Subtraction // 5 - 2 = 3
 * // Multiplication // 5 * 2 = 10
@@ -255,7 +277,7 @@ Arithmetic 🟧
 ++ // Increment by 1 (postfix only)	// x++ OR x += 1 OR x = x + 1
 -- // Decrement by 1 (postfix only)	// x-- OR x -= 1 OR x = x - 1
 
-Comparison 🟧
+Comparison 🟨
 == 	-> Equal to                 -> x == y
 != 	-> Not equal to             -> x != y
 > 	-> Greater than             -> x > y
@@ -263,18 +285,18 @@ Comparison 🟧
 >= 	-> Greater than or equal to -> x >= y
 <= 	-> Less than or equal to    -> x <= y
 
-Logical 🟧
+Logical 🟨
 && -> Logical AND -> x && y = false 
 || -> Logical OR  -> x || y = true
 !  -> Logical NOT -> !x = false
 
-Assignment 🟧
+Assignment 🟨
 =                         -> Assign value to an existing variable -> x = 10
 :=                        -> Short variable declaration and assignment -> x := 10
 +=, -=, *=, /=, %=        -> Compound arithmetic assignment -> x += 5 (x = x + 5)
 &=, |=, ^=, &^=, <<=, >>= -> Compound bitwise assignment -> x &= 5 (x = x & 5)
 
-Bitwise 🟧
+Bitwise 🟨
 &  -> Bitwise AND         -> a & b
 |  -> Bitwise OR          -> a | b
 ^  -> Bitwise XOR         -> a ^ b
@@ -282,7 +304,7 @@ Bitwise 🟧
 << -> Left shift          -> a << 2
 >> -> Right shift         -> a >> 2
 
-Pointer & Channel 🟧
+Pointer & Channel 🟨
 &    -> Address-of             -> ptr := &x
 *    -> Dereference            -> *ptr = 20
 (<-) -> Channel Send / Receive -> ch <- 1 / <-ch
