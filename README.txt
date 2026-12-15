@@ -1,89 +1,189 @@
 Contents
+---
+🟩 Compilation
 🟥 Variable Declaration
-🟥 Multiple Variable Declaration 
+🟥 Constant Declaration
 🟥 Data Types (Basic Types)
+🟥 Type Conversion
+🟥 Operators
+🟥 Operators Precedence
 🟥 Data Types (Aggregate Types)
 🟥 Data Types (Reference Types)
 🟥 Data Types (Interface Types)
-🟥 Zero Values
+🟥 Data Types (Zero Values)
+🟥 List Print Formatting
 🟥 fmt.Printf Formatting
-🟥 Operators
 ---
+
+🟩 Compilation
+---
+$ go build
+Mengompilasi kode (.go) menjadi file biner (executable) yang siap dijalankan langsung oleh sistem operasi tanpa memerlukan runtime tambahan.
+
+$ go run
+Mengompilasi kode ke dalam folder sementara (temporary directory), langsung mengeksekusinya, lalu menghapus file binernya setelah program selesai. Cocok untuk tahap development.
+
+$ go install
+Mengompilasi paket dan memindahkan file binernya ke direktori $GOPATH/bin (biasanya ~/go/bin), sehingga program bisa dipanggil dari direktori mana saja di terminal seperti perintah CLI biasa.
+
+List Flag:
+-race --> Mengaktifkan detektor race condition pada kode konkuren --> go build -race
+-tags --> Memilih file dengan build tag tertentu (misal mode dev/prod) --> go build -tags=dev
+-a --> Memaksa kompilasi ulang semua dependensi meski sudah di-cache --> go build -a
+-v --> Menampilkan nama paket yang sedang dikompilasi (verbose) --> go build -v
+-trimpath --> Menghapus path direktori lokal dari file biner demi keamanan --> go build -trimpath
 
 🟥 Variable Declaration
 ---
-var <var_name> <Types>
-var <var_name> <Types> = <value>
-<var_name> := <value>
-_ = <value> // blackhole variable
-<var_name> := new(Types)
+var <name> T # Declaration Without Initial Value / Zero Value
+var <name> T = <x> # Complete Declaration with Data Types and Value
+<name> = <x> # Declaration with Type Inference
+<name> := <x> # Short Variable Declaration
+_ = <x> # Blackhole Variable
+<name> := new(T) # Declaration with Keyword 'new' 
+# Multiple Declaration (Grouping)
+var (
+    <name> T = <x>
+    <name> T = <x>
+    <name> T = <x>
+)
+# Multiple Declaration Without Initial Value / Zero Value
+var <name1>, <name2>, <name3> T 
+# Multiple Declaration with Type Inference
+var <name1>, <name2>, <name3> = <x1>, <x2>, <x3> 
+# Short Multiple Variable Declaration
+<name1>, <name2>, <name3> := <x1>, <x2>, <x3> 
 
-🟥 Multiple Variable Declaration
+🟥 Constant Declaration
 ---
-var <var_name1>, <var_name2>, <var_name3> <Types>
-var <var_name1>, <var_name2>, <var_name3> = <value1>, <value2>, <value3>
-<var_name1>, <var_name2>, <var_name3> := <value1>, <value2>, <value3>
+const <name> T #  Declaration with explicit mode
+const <name> = <x> # Declaration with implicit mode
+# Multiple Declaration (Grouping)
+const (
+    <name> = <x>
+    <name> = <x>
+    <name> = <x>
+)
+# Sample special identification const with iota
+const (
+	Minggu = iota // 0
+	Senin         // 1
+	Selasa        // 2
+	Rabu          // 3
+	Kamis         // 4
+	Jumat         // 5
+	Sabtu         // 6
+)
+
+🟥 Type Conversion
+---
+Explicit 🟧
+var numInt int = 42
+var numFloat float64 = float64(numInt) // int to float64 (42.0)
+
+Conversion rules:
+1. Safe Conversion Direction (Small to Large / Widening)
+int8 -> int16 -> int32 -> int64
+uint8 (byte) -> uint16 -> uint32 -> uint64
+float32 -> float64
+int -> float64
+
+2. Risky Conversion Direction (Large to Small / Narrowing)
+float64 -> int
+int64 -> int8
+int -> uint
+
+3. Specialized Conversion Flows (Strings and Interfaces)
+string <-> strconv <-> int / float64 / bool
+string <-> []byte / rune
+any / interface{}
+
+Implicit 🟧
+No, implicit (automatic) data type conversion is not supported in Go due to its strict type system; therefore, any conversion between data types must be written explicitly.
+
 
 🟥 Data Types (Basic Types)
 ---
 Integer (Signed) 🟧
-int -> Computer Architecture: 32bit(int32) or 64bit(int64) 
-int8 -> -128 ~ 127 (8-bit)
-int16 -> -32,768 ~ 32,767 (16-bit)
-int32 -> -2,147,483,648 ~ 2,147,483,647 (32-bit)
-int64 -> -9,223,372,036,854,775,808 ~ 9,223,372,036,854,775,807 (64-bit)
+int   -> Follows computer architecture 32-bit(int32) / 64-bit(int64) 
+int8  -> 1 byte (8-bit)  -> -128 ~ 127 
+int16 -> 2 byte (16-bit) -> -32,768 ~ 32,767 
+int32 -> 4 byte (32-bit) -> -2,147,483,648 ~ 2,147,483,647 
+int64 -> 8 byte (64-bit) -> -9,223,372,036,854,775,808 ~ 9,223,372,036,854,775,807
 
 Integer (Unsigned) 🟧
-uint -> Computer Architecture: 32bit(int32) or 64bit(int64) 
-uint8 -> 0 ~ 255 (8-bit)
-uint16 -> 0 ~ 65,535 (16-bit)
-uint32 -> 0 ~ 4,294,967,295 (32-bit)
-uint64 -> 0 ~ 18,446,744,073,709,551,615 (64-bit)
-uintptr -> Large enough to hold all the pointer address bits (32/64-bit)
+uint    -> Follows computer architecture 32-bit(int32) / 64-bit(int64) 
+uint8   -> 1 byte (8-bit)         -> 0 ~ 255 
+uint16  -> 2 byte (16-bit)        -> 0 ~ 65,535 
+uint32  -> 4 byte (32-bit)        -> 0 ~ 4,294,967,295 
+uint64  -> 8 byte (64-bit)        -> 0 ~ 18,446,744,073,709,551,615 
+uintptr -> 4 / 8 byte (32/64-bit) -> Follows the OS pointer size (0 up to the OS memory address)
 
 Alias Integer 🟧
-byte -> 0 ~ 255 (alias uint8) -> Data biner mentah atau karakter ASCII -> 'A', 65
-rune -> -2,147,483,648 ~ 2,147,483,647 (alias int32) -> Satu titik kode karakter Unicode -> '🚀', '中', 128640
+byte ->  1 byte (8-bit) alias uint8  -> 0 ~ 255
+rune ->  4 byte (32-bit) alias int32 -> -2,147,483,648 ~ 2,147,483,647
 
 Floating-Point 🟧
-float32 -> ±1,18 × 10⁻³⁸ ~ ±3,4 × 10³⁸ (precision ~6–7 digit) -> 3.14, -0.5
-float64 -> ±2,23 × 10⁻³⁰⁸ ~ ±1,8 × 10³⁰⁸ (precision ~15–17 digit) -> 3.14159265359
+float32 -> 4 byte (32-bit) -> ±1,18 × 10⁻³⁸ ~ ±3,4 × 10³⁸ (precision ~6–7 digit)
+float64 -> 8 byte (64-bit) -> ±2,23 × 10⁻³⁰⁸ ~ ±1,8 × 10³⁰⁸ (precision ~15–17 digit)
 
 Complex 🟧
-complex64 -> Real and imaginary parts, each within the float32 range -> 1 + 2i
-complex128 -> Real and imaginary parts, each within the float64 range -> 3.5 - 4.2i
+complex64  -> 8 byte (64-bit)   -> Real and imaginary parts, each within the float32 range
+complex128 -> 16 byte (128-bit) -> Real and imaginary parts, each within the float64 range
 
 Boolean 🟧
-bool -> true or false (1 byte) -> true, falsae
+bool -> true or false (1byte (8-bit)) -> true, false
 
 String 🟧
-string -> Dynamic length (limited by system memory capacity) -> Kumpulan byte UTF-8 (immutable) -> "Hello, world!"
+string -> 16 byte (header) + text content -> A collection of UTF-8 bytes; the maximum length is limited by memory (RAM) capacity and the system's `int` size.
 
 🟥 Data Types (Aggregate Types)
 ---
-Array -> Panjang tetap (fixed), ditentukan saat kompilasi ([N]T)
-Struct -> Jumlah field fleksibel sesuai definisi tipe
+Array -> A collection of elements of the same type with a fixed length that cannot be changed after declaration. -> [3]string
+Struct -> A collection of fields (properties) that can have different data types, forming an object structure. -> struct { ID int; Nama string }
 
 🟥 Data Types (Reference Types)
 ---
-Slice -> Panjang & kapasitas dinamis (berkembang sesuai kebutuhan) -> Potongan (view) dari array di belakangnya
-Map -> Pasangan key-value dinamis (dibatasi memori) -> Koleksi data berbasis kunci unik tidak berurutan -> []string{"Red", "Blue"} 
-Pointer -> Alamat memori valid (32-bit atau 64-bit) atau nil -> Penunjuk langsung ke lokasi memori variabel lain -> &number (0xc0000a6010)
-Channel -> Kapasitas buffer 0 (unbuffered) hingga N (buffered) -> Jalur komunikasi data antar-Goroutine -> make(chan int, 5) 
-Function -> Tanda tangan (signature) parameter & return spesifik -> Fungsi yang diperlakukan sebagai nilai variabel -> func(a int) int { return a * 2 }
+Slice -> A dynamic slice that references an array; its size is flexible and can be increased. -> []int
+Map -> An unordered key-value pair data structure (dictionary) for fast lookups -> []string{"Red", "Blue"} 
+Pointer -> Storing the memory address directly from a variable -> &number (0xc0000a6010)
+Channel -> A communication channel for sending and receiving data securely between goroutines in concurrent programming. -> chan bool
+Function -> A data type that represents a function signature, allowing a function to be stored in a variable or passed as an argument. -> func(int, int) int
 
 🟥 Data Types (Interface Types)
 ---
-Interface -> Semua tipe yang mengimplementasikan kontrak method-nya -> var r io.Reader = os.Stdin
-Any -> Semua tipe data di Go tanpa terkecuali (alias interface{}) -> var bebas any = 42
+Interface -> An abstract type that can hold a value of any concrete data type, provided that the type implements all the required methods.
+Empty Interface (any / interface{}) -> An interface with no methods, capable of holding values ​​of any data type that exists in Go.
 
-🟥 Zero Values
+🟥 Data Types (Zero Values)
 ---
-int, int8–int64, uint, uint8–uint64, uintptr, byte, rune -> 0
-float32, float64, complex64, complex128 -> 0 / 0+0i
+int, int8 ~ int64 -> 0
+uint, uint8 ~ uint64, uintptr -> 0
+byte, rune -> 0
+float32, float64 -> 0 (0.0)
+complex64, complex128 -> 0+0i
+byte (alias uint8) -> 0
+ruen (alias int32) -> 0
 bool -> false
 string -> ""
 pointer, slice, map, channel, func, interface, any -> nil
+
+🟥 List Print Formatting
+---
+fmt.Print():
+1. Tidak ada baris baru otomatis (\n)
+2. Spasi Antar Argumen: Hanya jika kedua argumen bukan string
+3. Tidak Mendukung Format (%s, %d, dll.)
+
+fmt.Println():
+1. Spasi Antar Argumen: Hanya jika kedua argumen bukan string
+2. Spasi Antar Argumen: Ya (selalu ditambah spasi)
+3. Tidak Mendukung Format (%s, %d, dll.)
+
+fmt.Printf():
+1. Tidak ada baris baru otomatis (harus tulis \n manual)
+2. Spasi Antar Argumen: Tidak otomatis (mengikuti format string)
+3. Mendukung Format (%s, %d, dll.) -> 
 
 🟥 fmt.Printf Formatting
 Reference: https://yourbasic.org/golang/fmt-printf-reference-cheat-sheet
@@ -147,45 +247,50 @@ Special values 🟧
 🟥 Operators
 ---
 Arithmetic 🟧
-Symbol // Description // Example
-+ // Addition / string concatenation // 5 + 2 = [7]
-- // Subtraction // 5 - 2 = [3]
-* // Multiplication // 5 * 2 = [10]
-/ // Division // 5 / 2 = [2]
-% // Modulus (remainder) // 5 % 2 = [1]
-++ // Increment by 1 (postfix only)	// x++
--- // Decrement by 1 (postfix only)	// x--
++ // Addition or string concatenation // 5 + 2 = 7
+- // Subtraction // 5 - 2 = 3
+* // Multiplication // 5 * 2 = 10
+/ // Division // 5 / 2 = 2
+% // Modulus (remainder) // 5 % 2 = 1
+++ // Increment by 1 (postfix only)	// x++ OR x += 1 OR x = x + 1
+-- // Decrement by 1 (postfix only)	// x-- OR x -= 1 OR x = x - 1
 
 Comparison 🟧
-Symbol -- Description -- Example
-== 	-- Equal to -- x == y
-!= 	-- Not equal to -- x != y
-> 	-- Greater than -- x > y
-< 	-- Less than -- x < y
->= 	-- Greater than or equal to -- x >= y
-<= 	-- Less than or equal to -- x <= y
+== 	-> Equal to                 -> x == y
+!= 	-> Not equal to             -> x != y
+> 	-> Greater than             -> x > y
+< 	-> Less than                -> x < y
+>= 	-> Greater than or equal to -> x >= y
+<= 	-> Less than or equal to    -> x <= y
 
 Logical 🟧
-Symbol -- Description -- Example
-&& -- Logical AND (true if both are true) -- x && y
-|| -- Logical OR (true if either is true) -- x || y
-!  -- Logical NOT (inverts boolean value) -- !x
+&& -> Logical AND -> x && y = false 
+|| -> Logical OR  -> x || y = true
+!  -> Logical NOT -> !x = false
 
 Assignment 🟧
-Symbol -- Description -- Example
-= -- Assign value to an existing variable -- x = 10
-:= -- Short variable declaration and assignment -- x := 10
-+=, -=, *=, /=, %= -- Compound arithmetic assignment -- x += 5 (x = x + 5)
+=                         -> Assign value to an existing variable -> x = 10
+:=                        -> Short variable declaration and assignment -> x := 10
++=, -=, *=, /=, %=        -> Compound arithmetic assignment -> x += 5 (x = x + 5)
+&=, |=, ^=, &^=, <<=, >>= -> Compound bitwise assignment -> x &= 5 (x = x & 5)
 
 Bitwise 🟧
-Symbol -- Description -- Example
-&, |, ^	-- Bitwise AND, OR, and XOR	a & b
-&^ -- Bit clear (AND NOT) -- x &^ y
-<< -- Left shift -- x << 1
->> -- Right shift bits -- x >> 1
+&  -> Bitwise AND         -> a & b
+|  -> Bitwise OR          -> a | b
+^  -> Bitwise XOR         -> a ^ b
+&^ -> Bit Clear (AND NOT) -> a &^ b
+<< -> Left shift          -> a << 2
+>> -> Right shift         -> a >> 2
 
 Pointer & Channel 🟧
-Symbol -- Description -- Example
-& -- Address-of (get memory address) -- ptr := &x
-* -- Dereference (read/write pointer value) -- *ptr = 20
-<- -- Send to or receive from a channel	 -- ch <- 1 / <-ch
+&    -> Address-of             -> ptr := &x
+*    -> Dereference            -> *ptr = 20
+(<-) -> Channel Send / Receive -> ch <- 1 / <-ch
+
+🟥 Operators Precedence
+---
+1. Priority 5 (Top): *, /, %, <<, >>, &, &^
+2. Priority 4: +, -, |, ^
+3. Priority 3: ==, !=, <, <=, >, >=
+4. Priority 2: &&
+5. Priority 1 (Bottom): ||

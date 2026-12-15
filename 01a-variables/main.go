@@ -2,11 +2,11 @@ package main
 
 import "fmt"
 
-func main(){
-	// var x <T> = value
+func main() {
+	// var <var_name> T = value
 	var firstName string = "John"
 
-	// var x <T>
+	// var <var_name> T
 	var lastName string
 	lastName = "Wick"
 
