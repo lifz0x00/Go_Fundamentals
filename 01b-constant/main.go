@@ -2,22 +2,25 @@ package main
 
 import "fmt"
 
-func main(){
-	// constant declaration
+func main() {
+	// Constant Declaration
 	const PHI float32 = 3.14
 	fmt.Println("PHI:", PHI)
 
-	// multiple constant declaration
+	// Multiple Constant Declaration
 	const (
-		square = "kotak"
-		isToday bool = true
-		numeric uint8 = 1
+		// Declaration Without Types
+		square   = "kotak"
 		floatNum = 2.2
+		// Declaration With Types
+		isToday bool  = true
+		numeric uint8 = 1
 	)
 
 	// print output
 	fmt.Println("square:", square)
+	fmt.Println("floatNum:", floatNum)
 	fmt.Println("isToday:", isToday)
 	fmt.Println("numeric:", numeric)
-	fmt.Println("floatNum:", floatNum)
+
 }

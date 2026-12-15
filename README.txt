@@ -7,8 +7,10 @@ Contents
 Integer (Signed) 🟨
 Integer (Unsigned) 🟨
 Alias Integer 🟨
+Formatting Integer 🟨
 Floating-Point 🟨
 Complex 🟨
+Formatting Float/Complex 🟨
 Boolean 🟨
 String 🟨
 🟥 Type Conversion
@@ -58,10 +60,10 @@ List Flag:
 
 🟥 Variable Declaration
 ---
-var <name> T # Declaration Without Initial Value / Zero Value
-var <name> T = <x> # Complete Declaration with Data Types and Value
-<name> = <x> # Declaration with Type Inference
-<name> := <x> # Short Variable Declaration
+var <name> T = <x> # Complete Declaration with Data Types and Value ✅
+var <name> T # Declaration Without Initial Value / Zero Value ✅
+var <name> = value # Short Variable Declaration
+<name> := <x> # Declaration with Type Inference ✅
 _ = <x> # Blackhole Variable
 <name> := new(T) # Declaration with Keyword 'new' 
 # Multiple Declaration (Grouping)
@@ -98,6 +100,59 @@ const (
 	Sabtu         // 6
 )
 
+🟥 Data Types (Basic Types)
+Reference: https://yourbasic.org/golang/fmt-printf-reference-cheat-sheet
+---
+Integer (Signed) 🟨
+int   -> Follows computer architecture 32-bit(int32) / 64-bit(int64)
+int8  -> 1 byte (8-bit)  -> -128 ~ 127
+int16 -> 2 byte (16-bit) -> -32,768 ~ 32,767  
+int32 -> 4 byte (32-bit) -> -2,147,483,648 ~ 2,147,483,647  
+int64 -> 8 byte (64-bit) -> -9,223,372,036,854,775,808 ~ 9,223,372,036,854,775,807 
+
+Integer (Unsigned) 🟨
+uint    -> Follows computer architecture 32-bit(int32) / 64-bit(int64) 
+uint8   -> 1 byte (8-bit)       -> 0 ~ 255 
+uint16  -> 2 byte (16-bit)      -> 0 ~ 65,535 
+uint32  -> 4 byte (32-bit)      -> 0 ~ 4,294,967,295  
+uint64  -> 8 byte (64-bit)      -> 0 ~ 18,446,744,073,709,551,615  
+uintptr -> 4/8 byte (32/64-bit) -> Follows the OS pointer size (0 up to the OS memory address) 
+
+Alias Integer 🟨
+byte ->  1 byte (8-bit) alias uint8  -> 0 ~ 255
+rune ->  4 byte (32-bit) alias int32 -> -2,147,483,648 ~ 2,147,483,647 
+
+Formatting Integer 🟨
+%b  -> Base 2 (Binary)
+%o  -> Base 8 (Octal)
+%d  -> Base 10 (Decimal)
+%#x -> Base 16 (Hexadecimal), with leading 0x -> 0xf 
+%x  -> Base 16 (Hexadecimal), lower_case -> f
+%X  -> Base 16 (Hexadecimal), upper_case -> F 
+
+Floating-Point 🟨
+float32 -> 4 byte (32-bit) -> ±1,18 × 10⁻³⁸ ~ ±3,4 × 10³⁸ (precision ~6–7 digit)
+float64 -> 8 byte (64-bit) -> ±2,23 × 10⁻³⁰⁸ ~ ±1,8 × 10³⁰⁸ (precision ~15–17 digit) 
+
+Complex 🟨
+complex64  -> 8 byte (64-bit)   -> Real and imaginary parts, each within the float32 range 
+complex128 -> 16 byte (128-bit) -> Real and imaginary parts, each within the float64 range 
+
+Formatting Float/Complex 🟨
+%e    -> Scientific notation -> 1.234560e+02
+%f    -> Decimal point, no exponent -> 123.456000
+%.2f  -> Default width, precision 2 -> 123.46
+%8.2f -> Width 8, precision 2 -> ␣␣123.46
+%g    -> Exponent as needed, necessary digits only -> 123.456
+
+Boolean 🟨
+bool -> true or false (1byte (8-bit)) -> true, false
+%t -> bool -> true/false
+
+String 🟨
+string -> 16 byte (header) + text content -> A collection of UTF-8 bytes; the maximum length is limited by memory (RAM) capacity and the system's `int` size. -> 
+%s -> 
+
 🟥 Type Conversion
 ---
 Explicit 🟨
@@ -123,148 +178,6 @@ any / interface{}
 
 Implicit 🟨
 No, implicit (automatic) data type conversion is not supported in Go due to its strict type system; therefore, any conversion between data types must be written explicitly.
-
-🟥 Data Types (Basic Types)
----
-Integer (Signed) 🟨
-int   -> Follows computer architecture 32-bit(int32) / 64-bit(int64) 
-int8  -> 1 byte (8-bit)  -> -128 ~ 127 
-int16 -> 2 byte (16-bit) -> -32,768 ~ 32,767 
-int32 -> 4 byte (32-bit) -> -2,147,483,648 ~ 2,147,483,647 
-int64 -> 8 byte (64-bit) -> -9,223,372,036,854,775,808 ~ 9,223,372,036,854,775,807
-
-Integer (Unsigned) 🟨
-uint    -> Follows computer architecture 32-bit(int32) / 64-bit(int64) 
-uint8   -> 1 byte (8-bit)         -> 0 ~ 255 
-uint16  -> 2 byte (16-bit)        -> 0 ~ 65,535 
-uint32  -> 4 byte (32-bit)        -> 0 ~ 4,294,967,295 
-uint64  -> 8 byte (64-bit)        -> 0 ~ 18,446,744,073,709,551,615 
-uintptr -> 4 / 8 byte (32/64-bit) -> Follows the OS pointer size (0 up to the OS memory address)
-
-Alias Integer 🟨
-byte ->  1 byte (8-bit) alias uint8  -> 0 ~ 255
-rune ->  4 byte (32-bit) alias int32 -> -2,147,483,648 ~ 2,147,483,647
-
-Floating-Point 🟨
-float32 -> 4 byte (32-bit) -> ±1,18 × 10⁻³⁸ ~ ±3,4 × 10³⁸ (precision ~6–7 digit)
-float64 -> 8 byte (64-bit) -> ±2,23 × 10⁻³⁰⁸ ~ ±1,8 × 10³⁰⁸ (precision ~15–17 digit)
-
-Complex 🟨
-complex64  -> 8 byte (64-bit)   -> Real and imaginary parts, each within the float32 range
-complex128 -> 16 byte (128-bit) -> Real and imaginary parts, each within the float64 range
-
-Boolean 🟨
-bool -> true or false (1byte (8-bit)) -> true, false
-
-String 🟨
-string -> 16 byte (header) + text content -> A collection of UTF-8 bytes; the maximum length is limited by memory (RAM) capacity and the system's `int` size.
-
-🟥 Data Types (Aggregate Types)
----
-Array -> A collection of elements of the same type with a fixed length that cannot be changed after declaration. -> [3]string
-Struct -> A collection of fields (properties) that can have different data types, forming an object structure. -> struct { ID int; Nama string }
-
-🟥 Data Types (Reference Types)
----
-Slice -> A dynamic slice that references an array; its size is flexible and can be increased. -> []int
-Map -> An unordered key-value pair data structure (dictionary) for fast lookups -> []string{"Red", "Blue"} 
-Pointer -> Storing the memory address directly from a variable -> &number (0xc0000a6010)
-Channel -> A communication channel for sending and receiving data securely between goroutines in concurrent programming. -> chan bool
-Function -> A data type that represents a function signature, allowing a function to be stored in a variable or passed as an argument. -> func(int, int) int
-
-🟥 Data Types (Interface Types)
----
-Interface -> An abstract type that can hold a value of any concrete data type, provided that the type implements all the required methods.
-Empty Interface (any / interface{}) -> An interface with no methods, capable of holding values ​​of any data type that exists in Go.
-
-🟥 Data Types (Zero Values)
----
-int, int8 ~ int64 -> 0
-uint, uint8 ~ uint64, uintptr -> 0
-byte, rune -> 0
-float32, float64 -> 0 (0.0)
-complex64, complex128 -> 0+0i
-byte (alias uint8) -> 0
-ruen (alias int32) -> 0
-bool -> false
-string -> ""
-pointer, slice, map, channel, func, interface, any -> nil
-
-🟥 List Print Formatting
----
-fmt.Print():
-1. Tidak ada baris baru otomatis (\n)
-2. Spasi Antar Argumen: Hanya jika kedua argumen bukan string
-3. Tidak Mendukung Format (%s, %d, dll.)
-
-fmt.Println():
-1. Spasi Antar Argumen: Hanya jika kedua argumen bukan string
-2. Spasi Antar Argumen: Ya (selalu ditambah spasi)
-3. Tidak Mendukung Format (%s, %d, dll.)
-
-fmt.Printf():
-1. Tidak ada baris baru otomatis (harus tulis \n manual)
-2. Spasi Antar Argumen: Tidak otomatis (mengikuti format string)
-3. Mendukung Format (%s, %d, dll.) -> 
-
-🟥 fmt.Printf Formatting
-Reference: https://yourbasic.org/golang/fmt-printf-reference-cheat-sheet
----
-Integer (indent, base, sign) 🟨
-Value: 15
-%b  -> Base 2 (Binary) -> 1111
-%o  -> Base 8 (Octal) -> 17
-%d  -> Base 10 (Decimal) -> 
-%x  -> Base 16 (Hexadecimal), lower_case -> f
-%X  -> Base 16 (Hexadecimal), upper_case -> F 
-%#x -> Base 16 (Hexadecimal), with leading 0x -> 0xf 
-
-Default formats and type 🟨
-Value: User{Name: "LIFZ", Age: 26}
-%v  -> Default format -> {LIFZ 26}
-%+v -> Detail Field Struct -> {Name:LIFZ Age:26}
-%#v -> Go-syntax representation -> main.User{Name:"LIFZ", Age:26}
-%T  -> The type of the value -> main.User
-
-Character (quoted, Unicode) 🟨
-Value 1: 65 (Unicode letter A)
-%c  -> Character -> A
-%q  -> Quoted character -> 'A'
-%U  -> Unicode -> U+0041
-%#U -> Unicode with character -> U+0041 'A'
-
-Boolean (true/false) 🟨
-%t -> bool -> true/false
-
-Pointer (hex) 🟨
-%p -> pointer -> 0xc0000140a0
-
-Float (indent, precision, scientific notation) 🟨
-Value: 123.456
-%e    -> Scientific notation -> 1.234560e+02
-%f    -> Decimal point, no exponent -> 123.456000
-%.2f  -> Default width, precision 2 -> 123.46
-%8.2f -> Width 8, precision 2 -> ␣␣123.46
-%g    -> Exponent as needed, necessary digits only -> 123.456
-
-String or byte slice (quote, indent, hex) 🟨
-Value: "café"
-%s   -> Plain string -> café
-%6s  -> Width 6, right justify -> ␣␣café
-%-6s -> Width 6, left justify -> café␣␣
-%q   -> Quoted string -> "café"
-%x   -> Hex dump of byte values -> 636166c3a9
-% x  -> Hex dump with spaces -> 63 61 66 c3 a9
-
-Special values 🟨
-\a -> U+0007 alert or bell
-\b -> U+0008 backspace
-\\ -> U+005c backslash
-\t -> U+0009 horizontal tab
-\n -> U+000A line feed or newline
-\f -> U+000C form feed
-\r -> U+000D carriage return
-\v -> U+000b vertical tab
 
 🟥 Operators
 ---
@@ -316,3 +229,89 @@ Pointer & Channel 🟨
 3. Priority 3: ==, !=, <, <=, >, >=
 4. Priority 2: &&
 5. Priority 1 (Bottom): ||
+
+🟥 Data Types (Aggregate Types)
+---
+Array -> A collection of elements of the same type with a fixed length that cannot be changed after declaration. -> [3]string
+Struct -> A collection of fields (properties) that can have different data types, forming an object structure. -> struct { ID int; Nama string }
+
+🟥 Data Types (Reference Types)
+---
+Slice -> A dynamic slice that references an array; its size is flexible and can be increased. -> []int
+Map -> An unordered key-value pair data structure (dictionary) for fast lookups -> []string{"Red", "Blue"} 
+Pointer -> Storing the memory address directly from a variable -> &number (0xc0000a6010)
+Channel -> A communication channel for sending and receiving data securely between goroutines in concurrent programming. -> chan bool
+Function -> A data type that represents a function signature, allowing a function to be stored in a variable or passed as an argument. -> func(int, int) int
+
+🟥 Data Types (Interface Types)
+---
+Interface -> An abstract type that can hold a value of any concrete data type, provided that the type implements all the required methods.
+Empty Interface (any / interface{}) -> An interface with no methods, capable of holding values ​​of any data type that exists in Go.
+
+🟥 Data Types (Zero Values)
+---
+int, int8 ~ int64 -> 0
+uint, uint8 ~ uint64, uintptr -> 0
+byte, rune -> 0
+float32, float64 -> 0 (0.0)
+complex64, complex128 -> 0+0i
+byte (alias uint8) -> 0
+ruen (alias int32) -> 0
+bool -> false
+string -> ""
+pointer, slice, map, channel, func, interface, any -> nil
+
+🟥 List Print Formatting
+---
+fmt.Print():
+1. Tidak ada baris baru otomatis (\n)
+2. Spasi Antar Argumen: Hanya jika kedua argumen bukan string
+3. Tidak Mendukung Format (%s, %d, dll.)
+
+fmt.Println():
+1. Spasi Antar Argumen: Hanya jika kedua argumen bukan string
+2. Spasi Antar Argumen: Ya (selalu ditambah spasi)
+3. Tidak Mendukung Format (%s, %d, dll.)
+
+fmt.Printf():
+1. Tidak ada baris baru otomatis (harus tulis \n manual)
+2. Spasi Antar Argumen: Tidak otomatis (mengikuti format string)
+3. Mendukung Format (%s, %d, dll.) -> 
+
+🟥 fmt.Printf Formatting
+---
+Default formats and type 🟨
+Value: User{Name: "LIFZ", Age: 26}
+%v  -> Default format -> {LIFZ 26}
+%+v -> Detail Field Struct -> {Name:LIFZ Age:26}
+%#v -> Go-syntax representation -> main.User{Name:"LIFZ", Age:26}
+%T  -> The type of the value -> main.User
+
+Character (quoted, Unicode) 🟨
+Value 1: 65 (Unicode letter A)
+%c  -> Character -> A
+%q  -> Quoted character -> 'A'
+%U  -> Unicode -> U+0041
+%#U -> Unicode with character -> U+0041 'A'
+
+Pointer (hex) 🟨
+%p -> pointer -> 0xc0000140a0
+
+String or byte slice (quote, indent, hex) 🟨
+Value: "café"
+%s   -> Plain string -> café
+%6s  -> Width 6, right justify -> ␣␣café
+%-6s -> Width 6, left justify -> café␣␣
+%q   -> Quoted string -> "café"
+%x   -> Hex dump of byte values -> 636166c3a9
+% x  -> Hex dump with spaces -> 63 61 66 c3 a9
+
+Special values 🟨
+\a -> U+0007 alert or bell
+\b -> U+0008 backspace
+\\ -> U+005c backslash
+\t -> U+0009 horizontal tab
+\n -> U+000A line feed or newline
+\f -> U+000C form feed
+\r -> U+000D carriage return
+\v -> U+000b vertical tab
